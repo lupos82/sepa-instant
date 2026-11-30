@@ -1,3 +1,6 @@
 # Dependencias fijadas (revisar con pip-audit en CI)
 schwifty==2026.10.1
+# schwifty BBAN.random uses Rstr.xeger; rstr 4.0.0 removed this API.
+# Pin the compatible release and retain the existing full CI and pip-audit gates.
+rstr==3.2.2
 PyYAML==6.0.3
