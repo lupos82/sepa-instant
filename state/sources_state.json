@@ -1,11 +1,11 @@
 {
  "bde_mfi_es": {
-  "effective_date": "2026-10-29",
-  "etag": "\"6ae26b8b-3b899\"",
-  "last_change": "2026-10-29",
-  "last_modified": "Wed, 28 Oct 2026 21:39:23 GMT",
-  "records": 185,
-  "sha256": "5308b8b5e51f95471cb49e2225c809ade9caf5ba5477c4a44e09db48c8ea4f9b",
+  "effective_date": "2026-12-01",
+  "etag": "\"6b0dee82-3c06f\"",
+  "last_change": "2026-12-01",
+  "last_modified": "Mon, 30 Nov 2026 21:45:38 GMT",
+  "records": 187,
+  "sha256": "c23e79a304669faa222c57ccd874aaf79f1a9ec1a3eef34b6462f039b8e1106c",
   "version": ""
  },
  "bundesbank_blz": {
@@ -17,21 +17,21 @@
   "version": ""
  },
  "cnb_bank_codes": {
-  "effective_date": "2026-10-29",
+  "effective_date": "2026-12-01",
   "etag": "",
-  "last_change": "2026-10-29",
-  "last_modified": "Fri, 25 Sep 2026 11:10:55 GMT",
-  "records": 47,
-  "sha256": "0d318aaad97ed4d1a6d134efe69a4f73bb99c8d498d4c006073a0c1a21c0c67f",
+  "last_change": "2026-12-01",
+  "last_modified": "Tue, 24 Nov 2026 15:18:59 GMT",
+  "records": 48,
+  "sha256": "af651bea470cbada5cc8986d5099af3c5b8c2bbd2b3a47e61d370b93e73060b3",
   "version": ""
  },
  "ecb_mfi": {
-  "effective_date": "2026-11-18",
+  "effective_date": "2026-11-30",
   "etag": "",
-  "last_change": "2026-11-19",
-  "last_modified": "Wed, 18 Nov 2026 16:06:30 GMT",
-  "records": 4631,
-  "sha256": "3ebb1fbe1eb66ca72b4574c0c6c6c65a0ac2c1479d073e0b45b796d99ff7bef7",
+  "last_change": "2026-12-01",
+  "last_modified": "Mon, 30 Nov 2026 16:06:05 GMT",
+  "records": 4635,
+  "sha256": "ee2c501987a64abc0bdba359035d3699dd077d885ae53184eebf191e8ca38fa0",
   "version": ""
  },
  "epc_sct": {
@@ -62,35 +62,35 @@
   "version": ""
  },
  "epc_sdd_core": {
-  "effective_date": "2026-10-09",
+  "effective_date": "2026-11-13",
   "etag": "",
-  "last_change": "2026-10-29",
-  "last_modified": "Fri, 09 Oct 2026 07:32:14 GMT",
-  "records": 2734,
-  "sha256": "68a0239ca452670919d23a2f9771f0d202765eb0a25f1991128f710c18e0150b",
+  "last_change": "2026-12-01",
+  "last_modified": "Fri, 13 Nov 2026 22:30:54 GMT",
+  "records": 2730,
+  "sha256": "0eddce3d379e3f9a6d69222cb5c5047bb4b691c9a8460059b0568b55f1b9e267",
   "version": ""
  },
  "gleif_bic_lei": {
-  "effective_date": "2026-10-30",
+  "effective_date": "2026-11-27",
   "etag": "",
-  "last_change": "2026-10-30",
+  "last_change": "2026-12-01",
   "last_modified": "",
-  "records": 30004,
-  "sha256": "6fbbeccf9f95927d98bf2615fb4ff99ac4fa6a51f17ff49d8ae5823372b8e8f6",
+  "records": 29590,
+  "sha256": "3ce683122fa0aa8acbaa182025217b7857da8b58338967c9de4c4c137e5edd84",
   "version": ""
  },
  "gleif_lei_records": {
-  "effective_date": "2026-10-30",
-  "last_change": "2026-10-30",
-  "records": 3351
+  "effective_date": "2026-12-01",
+  "last_change": "2026-12-01",
+  "records": 3361
  },
  "oenb_sepa_directory": {
-  "effective_date": "2026-11-19",
+  "effective_date": "2026-12-01",
   "etag": "",
   "last_change": "2026-11-12",
   "last_modified": "",
   "records": 875,
-  "sha256": "5a969e7b72250c2252e44ad838932fb6df0258fbdad68cbf26ba9511bc9d776a",
+  "sha256": "d176a81ff1e903141ab220116c163604345853612435a076ef9a72afac3c7d24",
   "version": ""
  },
  "schwifty_at": {
