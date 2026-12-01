@@ -1,0 +1,46 @@
+name: SEPA — diagnose stalled upstream sync (read-only)
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/source-freshness-diagnostic.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sepa-source-diagnostic-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  source-replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install same dependencies as daily workflow
+        run: pip install -r requirements-dev.txt
+      - name: Check existing dependency audit separately
+        id: audit
+        continue-on-error: true
+        run: pip-audit -r requirements.txt
+      - name: Replay real source checks in disposable checkout
+        id: replay
+        run: python -m sepa_tools sync
+      - name: Validate refreshed dataset and report upstream failures
+        if: always() && steps.replay.outcome == 'success'
+        run: |
+          rc=0
+          python -m sepa_tools check-run || rc=1
+          python -m sepa_tools selftest || rc=1
+          exit "$rc"
+      - name: Preserve dependency failure signal
+        if: always() && steps.audit.outcome == 'failure'
+        run: exit 1
