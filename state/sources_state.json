@@ -1,5 +1,6 @@
 {
  "bde_mfi_es": {
+  "content_effective_date": "2026-12-01",
   "effective_date": "2026-12-01",
   "etag": "\"6b0dee82-3c06f\"",
   "last_change": "2026-12-01",
@@ -17,6 +18,7 @@
   "version": ""
  },
  "cnb_bank_codes": {
+  "content_effective_date": "2026-12-01",
   "effective_date": "2026-12-01",
   "etag": "",
   "last_change": "2026-12-01",
@@ -26,15 +28,17 @@
   "version": ""
  },
  "ecb_mfi": {
-  "effective_date": "2026-12-03",
+  "content_effective_date": "2026-12-03",
+  "effective_date": "2026-12-04",
   "etag": "",
   "last_change": "2026-12-04",
-  "last_modified": "Thu, 03 Dec 2026 16:11:04 GMT",
+  "last_modified": "Fri, 04 Dec 2026 16:06:27 GMT",
   "records": 4635,
-  "sha256": "eda83037679ee4c645913a065c735eeac739fb6b4a4850b7c9520fb726180bb7",
+  "sha256": "c8d1b65433776d8687d46e92b1cd57bd0d5937aa403e3bad468d217bd64e36f1",
   "version": ""
  },
  "epc_sct": {
+  "content_effective_date": "2026-11-13",
   "effective_date": "2026-11-13",
   "etag": "",
   "last_change": "2026-11-19",
@@ -44,6 +48,7 @@
   "version": ""
  },
  "epc_sct_inst": {
+  "content_effective_date": "2026-11-13",
   "effective_date": "2026-11-13",
   "etag": "",
   "last_change": "2026-11-19",
@@ -53,6 +58,7 @@
   "version": ""
  },
  "epc_sdd_b2b": {
+  "content_effective_date": "2026-11-13",
   "effective_date": "2026-11-13",
   "etag": "",
   "last_change": "2026-11-14",
@@ -62,6 +68,7 @@
   "version": ""
  },
  "epc_sdd_core": {
+  "content_effective_date": "2026-11-13",
   "effective_date": "2026-11-13",
   "etag": "",
   "last_change": "2026-12-01",
@@ -71,6 +78,7 @@
   "version": ""
  },
  "gleif_bic_lei": {
+  "content_effective_date": "2026-11-27",
   "effective_date": "2026-11-27",
   "etag": "",
   "last_change": "2026-12-01",
@@ -85,6 +93,7 @@
   "records": 3361
  },
  "oenb_sepa_directory": {
+  "content_effective_date": "2026-12-04",
   "effective_date": "2026-12-04",
   "etag": "",
   "last_change": "2026-11-12",
@@ -94,6 +103,7 @@
   "version": ""
  },
  "schwifty_at": {
+  "content_effective_date": "schwifty 2026.10.1",
   "effective_date": "schwifty 2026.10.1",
   "etag": "",
   "last_change": "2026-10-28",
@@ -103,6 +113,7 @@
   "version": "schwifty 2026.10.1"
  },
  "schwifty_be": {
+  "content_effective_date": "schwifty 2026.10.1",
   "effective_date": "schwifty 2026.10.1",
   "etag": "",
   "last_change": "2026-10-28",
@@ -112,6 +123,7 @@
   "version": "schwifty 2026.10.1"
  },
  "schwifty_ch": {
+  "content_effective_date": "schwifty 2026.10.1",
   "effective_date": "schwifty 2026.10.1",
   "etag": "",
   "last_change": "2026-10-28",
@@ -121,6 +133,7 @@
   "version": "schwifty 2026.10.1"
  },
  "schwifty_cz": {
+  "content_effective_date": "schwifty 2026.10.1",
   "effective_date": "schwifty 2026.10.1",
   "etag": "",
   "last_change": "2026-10-28",
@@ -130,6 +143,7 @@
   "version": "schwifty 2026.10.1"
  },
  "schwifty_de": {
+  "content_effective_date": "schwifty 2026.10.1",
   "effective_date": "schwifty 2026.10.1",
   "etag": "",
   "last_change": "2026-10-28",
@@ -139,6 +153,7 @@
   "version": "schwifty 2026.10.1"
  },
  "schwifty_fi": {
+  "content_effective_date": "schwifty 2026.10.1",
   "effective_date": "schwifty 2026.10.1",
   "etag": "",
   "last_change": "2026-10-28",
@@ -148,6 +163,7 @@
   "version": "schwifty 2026.10.1"
  },
  "schwifty_hr": {
+  "content_effective_date": "schwifty 2026.10.1",
   "effective_date": "schwifty 2026.10.1",
   "etag": "",
   "last_change": "2026-10-28",
@@ -157,6 +173,7 @@
   "version": "schwifty 2026.10.1"
  },
  "schwifty_hu": {
+  "content_effective_date": "schwifty 2026.10.1",
   "effective_date": "schwifty 2026.10.1",
   "etag": "",
   "last_change": "2026-10-28",
@@ -166,6 +183,7 @@
   "version": "schwifty 2026.10.1"
  },
  "schwifty_li": {
+  "content_effective_date": "schwifty 2026.10.1",
   "effective_date": "schwifty 2026.10.1",
   "etag": "",
   "last_change": "2026-10-28",
@@ -175,6 +193,7 @@
   "version": "schwifty 2026.10.1"
  },
  "schwifty_lt": {
+  "content_effective_date": "schwifty 2026.10.1",
   "effective_date": "schwifty 2026.10.1",
   "etag": "",
   "last_change": "2026-10-28",
@@ -184,6 +203,7 @@
   "version": "schwifty 2026.10.1"
  },
  "schwifty_lv": {
+  "content_effective_date": "schwifty 2026.10.1",
   "effective_date": "schwifty 2026.10.1",
   "etag": "",
   "last_change": "2026-10-28",
@@ -193,6 +213,7 @@
   "version": "schwifty 2026.10.1"
  },
  "schwifty_nl": {
+  "content_effective_date": "schwifty 2026.10.1",
   "effective_date": "schwifty 2026.10.1",
   "etag": "",
   "last_change": "2026-10-28",
@@ -202,6 +223,7 @@
   "version": "schwifty 2026.10.1"
  },
  "schwifty_no": {
+  "content_effective_date": "schwifty 2026.10.1",
   "effective_date": "schwifty 2026.10.1",
   "etag": "",
   "last_change": "2026-10-28",
@@ -211,6 +233,7 @@
   "version": "schwifty 2026.10.1"
  },
  "schwifty_pl": {
+  "content_effective_date": "schwifty 2026.10.1",
   "effective_date": "schwifty 2026.10.1",
   "etag": "",
   "last_change": "2026-10-28",
@@ -220,6 +243,7 @@
   "version": "schwifty 2026.10.1"
  },
  "schwifty_se": {
+  "content_effective_date": "schwifty 2026.10.1",
   "effective_date": "schwifty 2026.10.1",
   "etag": "",
   "last_change": "2026-10-28",
@@ -229,6 +253,7 @@
   "version": "schwifty 2026.10.1"
  },
  "schwifty_si": {
+  "content_effective_date": "schwifty 2026.10.1",
   "effective_date": "schwifty 2026.10.1",
   "etag": "",
   "last_change": "2026-10-28",
@@ -238,6 +263,7 @@
   "version": "schwifty 2026.10.1"
  },
  "schwifty_sk": {
+  "content_effective_date": "schwifty 2026.10.1",
   "effective_date": "schwifty 2026.10.1",
   "etag": "",
   "last_change": "2026-10-28",
