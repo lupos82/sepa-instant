@@ -1,12 +1,12 @@
 {
  "bde_mfi_es": {
-  "content_effective_date": "2026-12-10",
-  "effective_date": "2026-12-10",
-  "etag": "\"6b19cb44-3c06f\"",
-  "last_change": "2026-12-10",
-  "last_modified": "Wed, 09 Dec 2026 21:42:28 GMT",
-  "records": 187,
-  "sha256": "38088741d8a441782306e674e53d35290dd18d7455df78f1a35901b36d9ab3eb",
+  "content_effective_date": "2026-12-11",
+  "effective_date": "2026-12-11",
+  "etag": "\"6b1c6da1-3c45a\"",
+  "last_change": "2026-12-11",
+  "last_modified": "Fri, 11 Dec 2026 21:39:45 GMT",
+  "records": 188,
+  "sha256": "3447b39acf91575d92ff8676fae09029f9bc6d62623c51c0adc85b8fb3f6c6b2",
   "version": ""
  },
  "bundesbank_blz": {
@@ -30,13 +30,13 @@
   "version": ""
  },
  "ecb_mfi": {
-  "content_effective_date": "2026-12-10",
-  "effective_date": "2026-12-10",
+  "content_effective_date": "2026-12-11",
+  "effective_date": "2026-12-11",
   "etag": "",
-  "last_change": "2026-12-10",
-  "last_modified": "Thu, 10 Dec 2026 16:06:35 GMT",
+  "last_change": "2026-12-11",
+  "last_modified": "Fri, 11 Dec 2026 16:13:12 GMT",
   "records": 4634,
-  "sha256": "f939e9f9b1a88fe47ae9f323d185dd24f25e9c03e21d9249b9bf1ea1ab6dad5f",
+  "sha256": "11cede480ad63a44c257cc115301a4c5d63aa4f27bf5003141b03abdb7b481f9",
   "version": ""
  },
  "epc_sct": {
@@ -60,13 +60,13 @@
   "version": ""
  },
  "epc_sdd_b2b": {
-  "content_effective_date": "2026-11-13",
-  "effective_date": "2026-11-13",
+  "content_effective_date": "2026-12-11",
+  "effective_date": "2026-12-11",
   "etag": "",
-  "last_change": "2026-11-14",
-  "last_modified": "Fri, 13 Nov 2026 19:30:33 GMT",
-  "records": 2286,
-  "sha256": "f10e966a9b7a13db3e1b5e9878ba8da8ad165a006ae54afa951973bae092f962",
+  "last_change": "2026-12-11",
+  "last_modified": "Fri, 11 Dec 2026 13:47:30 GMT",
+  "records": 2285,
+  "sha256": "e07440037f737dceca0bb47a0fadd55c3fac84a661b81d97b9c5b1f87c553957",
   "version": ""
  },
  "epc_sdd_core": {
@@ -96,12 +96,12 @@
  },
  "oenb_sepa_directory": {
   "content_effective_date": "2026-12-04",
-  "effective_date": "2026-12-10",
+  "effective_date": "2026-12-11",
   "etag": "",
   "last_change": "2026-11-12",
   "last_modified": "",
   "records": 877,
-  "sha256": "da20b0249bc050274b2c08ece758a1e8e62037015a3de38398fabec356da3f96",
+  "sha256": "aec86f86b4aaea02b61586d85135a3fe99f4f67086e9f483c238f5a25375d1ea",
   "version": ""
  },
  "schwifty_at": {
