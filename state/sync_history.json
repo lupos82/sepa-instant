@@ -1,6 +1,19 @@
 [
  {
   "data_version": "aae52cb941c65f08",
+  "date": "2026-12-12",
+  "errors": [
+   "cnb_bank_codes: FetchError: no se pudo descargar https://www.cnb.cz/cs/platebni-styk/.galleries/ucty_kody_bank/download/kody_bank_CR.csv: <urlopen error timed out>"
+  ],
+  "sources": {
+   "cnb_bank_codes": {
+    "error": "FetchError: no se pudo descargar https://www.cnb.cz/cs/platebni-styk/.galleries/ucty_kody_bank/download/kody_bank_CR.csv: <urlopen error timed out>",
+    "status": "error"
+   }
+  }
+ },
+ {
+  "data_version": "aae52cb941c65f08",
   "date": "2026-12-11",
   "errors": [
    "cnb_bank_codes: FetchError: no se pudo descargar https://www.cnb.cz/cs/platebni-styk/.galleries/ucty_kody_bank/download/kody_bank_CR.csv: <urlopen error timed out>"
