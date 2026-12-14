@@ -1,5 +1,28 @@
 [
  {
+  "data_version": "d13a1b176dec4c80",
+  "date": "2026-12-14",
+  "errors": [],
+  "sources": {
+   "bde_mfi_es": {
+    "diff": {
+     "added": 0,
+     "modified": 0,
+     "removed": 2
+    },
+    "status": "updated"
+   },
+   "ecb_mfi": {
+    "diff": {
+     "added": 0,
+     "modified": 0,
+     "removed": 2
+    },
+    "status": "updated"
+   }
+  }
+ },
+ {
   "data_version": "aae52cb941c65f08",
   "date": "2026-12-13",
   "errors": [
