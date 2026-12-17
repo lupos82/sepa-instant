@@ -1,5 +1,28 @@
 [
  {
+  "data_version": "8ecff463ced42728",
+  "date": "2026-12-17",
+  "errors": [],
+  "sources": {
+   "epc_sct": {
+    "diff": {
+     "added": 4,
+     "modified": 10,
+     "removed": 4
+    },
+    "status": "updated"
+   },
+   "epc_sct_inst": {
+    "diff": {
+     "added": 14,
+     "modified": 20,
+     "removed": 2
+    },
+    "status": "updated"
+   }
+  }
+ },
+ {
   "data_version": "8dd44825d486e876",
   "date": "2026-12-16",
   "errors": [],
