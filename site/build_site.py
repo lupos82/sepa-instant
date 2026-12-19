@@ -431,8 +431,8 @@ def build_hub():
         es = lang == "es"
         t = SC.T[lang]
         title = "Identificar banco por IBAN, validar IBAN y SEPA Instant | Cryptopocket" if es else "IBAN bank lookup, IBAN validator and SEPA Instant | Cryptopocket"
-        desc = ("Herramientas gratuitas: saber de qué banco es un IBAN, validar IBAN, buscar código bancario y BIC, y comprobar SEPA Instant. Datos oficiales actualizados cada día."
-                if es else "Free tools: find the bank of an IBAN, validate IBANs, look up bank codes and BICs, and check SEPA Instant. Official data updated daily.")
+        desc = ("Herramientas gratuitas: saber de qué banco es un IBAN, validar IBAN, buscar código bancario y BIC, y comprobar SEPA Instant. Datos oficiales comprobados semanalmente."
+                if es else "Free tools: find the bank of an IBAN, validate IBANs, look up bank codes and BICs, and check SEPA Instant. Official data checked weekly.")
         cards = [(p_identify(lang), "Identificar banco por IBAN" if es else "IBAN bank lookup", "Saber de qué banco es un IBAN, su código y su BIC." if es else "Find which bank an IBAN belongs to, its code and BIC."),
                  (p_iban(lang), t["nav_iban"], "Comprueba formato y dígitos de control en 41 países SEPA." if es else "Check format and check digits in 41 SEPA countries."),
                  (p_code(lang), "Buscar banco por código" if es else "Bank code lookup", "Identifica una entidad por su código nacional sin el IBAN completo." if es else "Identify an institution by its national code without a full IBAN."),
@@ -728,8 +728,8 @@ def build_sepa():
         es = lang == "es"
         t = SC.T[lang]
         title = "¿Acepta SEPA Instant? Buscador de bancos | Cryptopocket" if es else "SEPA Instant checker: does the bank accept instant payments? | Cryptopocket"
-        desc = (f"Comprueba por BIC, IBAN o nombre si un banco está adherido a SEPA Instant. {fmt_n(N_INST, lang)} entidades en {N_INST_COUNTRIES} países, registro oficial del EPC actualizado a diario."
-                if es else f"Check by BIC, IBAN or name whether a bank is registered for SEPA Instant. {fmt_n(N_INST, lang)} institutions in {N_INST_COUNTRIES} countries, official EPC register updated daily.")
+        desc = (f"Comprueba por BIC, IBAN o nombre si un banco está adherido a SEPA Instant. {fmt_n(N_INST, lang)} entidades en {N_INST_COUNTRIES} países, registro oficial del EPC comprobado semanalmente."
+                if es else f"Check by BIC, IBAN or name whether a bank is registered for SEPA Instant. {fmt_n(N_INST, lang)} institutions in {N_INST_COUNTRIES} countries, official EPC register checked weekly.")
         grid = '<div class="grid">' + "".join(f'<a href="{p_country(lang, cc)}">{E(country_name_any(cc, lang))} <span>{len(v)}</span></a>'
                                               for cc, v in sorted(INST_BYCC.items(), key=lambda kv: country_name_any(kv[0], lang))) + "</div>"
         recent = sorted([(b, p) for b, p in SEPA.items() if inst_status(p) == "REGISTERED"], key=lambda bp: bp[1]["s"]["SCT_INST"][0], reverse=True)[:12]

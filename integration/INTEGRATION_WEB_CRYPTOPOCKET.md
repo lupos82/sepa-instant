@@ -8,7 +8,7 @@ Objetivo: servir las herramientas y sus ~35.500 páginas SEO en `https://cryptop
 | Elemento | Origen | Destino en la web |
 |---|---|---|
 | Páginas ES/EN (HTML estático) | generadas por `site/build_site.py` del repo `lupos82/sepa-instant` | `/tools/es/…`, `/tools/en/…` |
-| Datos públicos JSON | `data/v2/` del mismo repo (actualizado a diario) | `/tools/data/v2/…` |
+| Datos públicos JSON | `data/v2/` del mismo repo (actualizado semanalmente) | `/tools/data/v2/…` |
 | CSS/JS propios | `site/site.css`, `site/site.js`, `web/engine/sepa-engine.js` | `/tools/assets/…` |
 | Sitemaps | generados | `/tools/sitemap.xml` (índice) + `/tools/sitemap-N.xml` |
 | Raíz y 404 | generados | `/tools/index.html` (elige idioma), `/tools/404.html` |
@@ -20,7 +20,7 @@ Todo `/tools/` es **propiedad del generador**: se borra y se regenera completo e
 
 ```
 lupos82/sepa-instant (main)                      web-cryptopocket.io
-  05:17 UTC  sync diario → commit data/v2  ──▶   06:10 UTC (o tras su propio build)
+  lunes 05:17 UTC  sync semanal → commit data/v2  ──▶   martes 06:45 UTC (publicador incremental, tras verificar la fuente)
                                                    checkout lupos82/sepa-instant
                                                    python site/build_site.py → <salida>/tools
                                                    copiar .htaccess
@@ -64,7 +64,7 @@ Y añadir disparadores para que `/tools` se refresque aunque la web no cambie:
 ```yaml
 on:
   schedule:
-    - cron: "10 6 * * *"     # después de la sincronización de sepa-instant (05:17 UTC)
+    - cron: "45 6 * * 2"     # martes UTC, después de la sincronización del lunes
   workflow_dispatch: {}
 ```
 
@@ -85,7 +85,7 @@ Mínimo necesario:
 2. `robots.txt` de la web: añadir `Sitemap: https://cryptopocket.io/tools/sitemap.xml`. No bloquear `/tools/`.
 3. Si la web tiene su propio sitemap índice, puede incluir `https://cryptopocket.io/tools/sitemap.xml` o dejarlo separado.
 
-Las páginas de `/tools` tienen su propia cabecera y pie con la marca Cryptopocket, enlace a la portada y botón de contacto. Para cambios visuales de esas páginas (colores, tipografía, cabecera), hacer un PR en `lupos82/sepa-instant` (`site/site.css`, `site/build_site.py`); **no editar los HTML generados**, porque se sobrescriben a diario.
+Las páginas de `/tools` tienen su propia cabecera y pie con la marca Cryptopocket, enlace a la portada y botón de contacto. Para cambios visuales de esas páginas (colores, tipografía, cabecera), hacer un PR en `lupos82/sepa-instant` (`site/site.css`, `site/build_site.py`); **no editar los HTML generados**, porque se sobrescriben en cada generación.
 
 ## 6. Reglas obligatorias
 
@@ -95,7 +95,7 @@ Las páginas de `/tools` tienen su propia cabecera y pie con la marca Cryptopock
 | No añadir parámetros de URL con el IBAN ni formularios GET propios | Privacidad |
 | No modificar ni reescribir los textos de avisos y fuentes | Exactitud y condiciones de licencia (atribuciones) |
 | No publicar otros datos bancarios en `/tools` | Solo se publican fuentes con licencia verificada |
-| No cachear los HTML más de unas horas en CDN | Los datos pueden cambiar a diario |
+| No cachear los HTML más de unas horas en CDN | Los datos pueden cambiar en cualquier sincronización, incluidas las manuales |
 | Mantener la página `/tools/{es|en}/fuentes-y-licencias/` enlazada desde el pie | Obligación de atribución de varias fuentes |
 | Si se inyecta analítica con `EXTRA_HEAD_FILE`, ampliar la CSP del `.htaccess` solo con los dominios necesarios | Seguridad |
 
@@ -105,7 +105,7 @@ Las páginas de `/tools` tienen su propia cabecera y pie con la marca Cryptopock
 2. `https://cryptopocket.io/tools/es/identificar-banco-iban/`: introducir `DE89 3704 0044 0532 0130 00` → IBAN válido, Commerzbank, BIC `COBADEFFXXX`, estado SEPA, fuente Bundesbank.
 3. `https://cryptopocket.io/tools/en/iban-checker/france/`: un IBAN francés válido muestra "No bank directory available for this country" y el código extraído (comportamiento correcto: no hay directorio público para Francia).
 4. Herramientas del navegador → Red: ninguna petición contiene el IBAN; solo `/tools/data/v2/*.json`.
-5. `https://cryptopocket.io/tools/data/v2/status.json` → `checked` de hoy (o de ayer antes de las 06:10 UTC).
+5. `https://cryptopocket.io/tools/data/v2/status.json` → `checked` debe corresponder a la última comprobación oficial semanal o manual; validar frescura antes de publicar.
 6. Ver código fuente de `/tools/es/codigo-banco/alemania/37040044/`: `<link rel="canonical" href="https://cryptopocket.io/tools/es/codigo-banco/alemania/37040044/">` y `hreflang` en.
 7. `https://cryptopocket.io/tools/sitemap.xml` devuelve un `sitemapindex` y sus hijos cargan.
 8. Una URL inexistente bajo `/tools/` devuelve 404 con la página bilingüe.

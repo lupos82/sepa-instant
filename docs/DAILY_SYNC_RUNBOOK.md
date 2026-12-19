@@ -1,8 +1,8 @@
-# Runbook de la sincronización diaria
+# Runbook de la sincronización semanal
 
-## Qué ocurre cada día
+## Qué ocurre cada semana
 
-GitHub Actions (`.github/workflows/main.yml`) se ejecuta a las 05:17 UTC (GitHub puede retrasarlo) y también con cada push a `main` y manualmente ("Run workflow").
+GitHub Actions (`.github/workflows/main.yml`) se ejecuta los lunes a las 05:17 UTC (GitHub puede retrasarlo) y también con cada push a `main` y manualmente ("Run workflow").
 
 1. **test**: dependencias fijadas, `pip-audit`, pruebas Python y JavaScript.
 2. **sync**: `python -m sepa_tools sync`
@@ -13,20 +13,20 @@ GitHub Actions (`.github/workflows/main.yml`) se ejecuta a las 05:17 UTC (GitHub
    - `check-run` y `selftest`: si algo falla, el paso queda en rojo y GitHub envía un correo.
 3. **deploy**: publica la web aunque haya avisos (con los últimos datos buenos).
 
-Frecuencia real de las fuentes: EPC semanal; Banco de España, OeNB, BCE diaria; Bundesbank trimestral; GLEIF BIC-LEI mensual. El sistema **comprueba** a diario; no afirma que todo cambie a diario.
+Frecuencia real de las fuentes: EPC semanal; Banco de España, OeNB, BCE diaria; Bundesbank trimestral; GLEIF BIC-LEI mensual. El sistema **comprueba** semanalmente; no afirma que todo cambie a diario.
 
 ## Cómo comprobar que funciona
 
-- Pestaña **Actions**: una ejecución diaria en verde.
-- `https://<dominio>/tools/data/v2/status.json`: `checked` es de hoy y cada fuente tiene `status` `unchanged` o `updated`.
-- En la web, el pie muestra "Datos actualizados el …"; los datos de más de 3 días generan el aviso `DATA_STALE` en los resultados.
+- Pestaña **Actions**: una ejecución semanal en verde.
+- `https://<dominio>/tools/data/v2/status.json`: `checked` corresponde a la última sincronización semanal y cada fuente tiene `status` `unchanged` o `updated`.
+- En la web, el pie muestra "Datos actualizados el …"; los datos de más de 3 días generan el aviso `DATA_STALE` en los resultados. Este umbral informativo se mantiene para no ocultar la antigüedad real, aunque la nueva cadencia semanal pueda generar este aviso entre sincronizaciones.
 - `docs/SEPA_41_COUNTRIES_COVERAGE.md` en el repositorio refleja la última versión publicada.
 
 ## Errores y qué hacer
 
 | Síntoma (en el log o `state/last_run.json`) | Causa probable | Acción |
 |---|---|---|
-| `FetchError: HTTP 5xx`, timeout | Fuente caída | Nada: se conservan los datos; se reintenta al día siguiente. Si dura más de una semana, revisar la URL en el registro. |
+| `FetchError: HTTP 5xx`, timeout | Fuente caída | Nada: se conservan los datos; se reintenta manualmente si es necesario, o en la siguiente sincronización semanal. Si dura más de una semana, revisar la URL en el registro. |
 | `HTTP 401/403` | La fuente exige registro o bloquea | No eludir. Buscar URL pública alternativa o marcar la fuente como `RESTRICTED`. |
 | `cabecera ... inesperada`, `línea con longitud inesperada` | Cambió el formato | Actualizar el conector y añadir un fixture con el nuevo formato a `tests/make_source_fixtures.py`. |
 | `bloqueado por control de calidad: desaparecerían N de M` | Fichero incompleto o cambio masivo real | Descargar el fichero a mano y comparar. Si el cambio es real, subir `max_drop_ratio` de esa fuente en el registro para una ejecución y volver a bajarlo. |

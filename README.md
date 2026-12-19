@@ -8,7 +8,7 @@ Motor y herramientas web gratuitas para:
 - **Buscar BIC/SWIFT** y por **nombre de entidad**.
 - **Consultar la participación SEPA** (SCT, SCT Inst, SDD Core, SDD B2B) en los registros del EPC.
 
-Sin APIs comerciales (no usa SwiftRef). Fuentes oficiales y abiertas con licencia verificada, comprobadas cada día con GitHub Actions. Arquitectura estática: el IBAN se procesa en el navegador y no sale de él.
+Sin APIs comerciales (no usa SwiftRef). Fuentes oficiales y abiertas con licencia verificada, comprobadas semanalmente con GitHub Actions. Arquitectura estática: el IBAN se procesa en el navegador y no sale de él.
 
 La herramienta original (`index.html`, `participants.json`, `changes.json` en la raíz, publicada en https://sepa.cryptopocket.io) sigue funcionando igual.
 
@@ -53,7 +53,7 @@ Resultados de la última ejecución: `docs/TEST_REPORT.md`.
 
 ## Automatización
 
-`.github/workflows/main.yml`: pruebas → sincronización diaria (05:17 UTC) → commit solo si los datos cambian → web → GitHub Pages. Si una fuente falla o un canario no cuadra, la ejecución se marca en rojo (correo de GitHub) pero la web se publica con los últimos datos buenos. Ver `docs/DAILY_SYNC_RUNBOOK.md`.
+`.github/workflows/main.yml`: pruebas → sincronización semanal (lunes, 05:17 UTC) → commit solo si los datos cambian → web → GitHub Pages. Si una fuente falla o un canario no cuadra, la ejecución se marca en rojo (correo de GitHub) pero la web se publica con los últimos datos buenos. Ver `docs/DAILY_SYNC_RUNBOOK.md`.
 
 ## Documentación
 
