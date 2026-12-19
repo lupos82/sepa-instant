@@ -2,7 +2,7 @@ name: SEPA Tools — comprobar fuentes, probar y publicar
 
 on:
   schedule:
-    - cron: "17 5 * * *"        # comprobación diaria; GitHub puede retrasarla
+    - cron: "17 5 * * 1"        # comprobación semanal (lunes UTC); GitHub puede retrasarla
   workflow_dispatch: {}
   push:
     branches: [main]

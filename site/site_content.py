@@ -115,7 +115,7 @@ T = {
         "other_lang": "English",
         "home": "Herramientas",
         "updated": "Datos actualizados el",
-        "source_epc": "Fuente: registro oficial de participantes SCT Inst del European Payments Council (EPC), comprobado cada día.",
+        "source_epc": "Fuente: registro oficial de participantes SCT Inst del European Payments Council (EPC), comprobado semanalmente.",
         "source_banks": "Códigos bancarios: directorios oficiales con licencia de reutilización verificada; estructuras IBAN del registro de SWIFT (ISO 13616) vía la librería abierta schwifty.",
         "disclaimer": "Información orientativa, sin garantía. Confirma los pagos críticos con tu proveedor de pagos.",
         "cta_h": "Pagos internacionales sin esperas",
@@ -149,7 +149,7 @@ T = {
         "other_lang": "Español",
         "home": "Tools",
         "updated": "Data updated on",
-        "source_epc": "Source: official SCT Inst register of participants of the European Payments Council (EPC), checked daily.",
+        "source_epc": "Source: official SCT Inst register of participants of the European Payments Council (EPC), checked weekly.",
         "source_banks": "Bank codes: official directories with verified reuse terms; IBAN structures from the SWIFT IBAN Registry (ISO 13616) via the open-source schwifty library.",
         "disclaimer": "For guidance only, without warranty. Confirm critical payments with your payment provider.",
         "cta_h": "Cross-border payments without the wait",
@@ -378,7 +378,7 @@ GUIDES = [
             "es": """
 <ol>
 <li><strong>Consigue el BIC del banco.</strong> Aparece en las facturas o en los datos bancarios del beneficiario. Si solo tienes el IBAN, nuestro <a href="{identify_url}">identificador de banco por IBAN</a> extrae el código bancario y, en los países con directorio oficial disponible, muestra la entidad y su BIC.</li>
-<li><strong>Búscalo en el registro del EPC.</strong> El <a href="{sepa_url}">buscador de SEPA Instant</a> consulta la lista oficial de participantes, actualizada cada día. Si el BIC exacto no figura, comprobamos también el de la oficina principal (terminado en XXX).</li>
+<li><strong>Búscalo en el registro del EPC.</strong> El <a href="{sepa_url}">buscador de SEPA Instant</a> consulta la lista oficial de participantes, comprobada semanalmente. Si el BIC exacto no figura, comprobamos también el de la oficina principal (terminado en XXX).</li>
 <li><strong>Revisa la fecha.</strong> Algunas entidades aparecen con una fecha de incorporación futura: hasta ese día no aceptan pagos inmediatos.</li>
 </ol>
 <h2>Si el banco no aparece</h2>
@@ -389,7 +389,7 @@ GUIDES = [
             "en": """
 <ol>
 <li><strong>Get the bank's BIC.</strong> It appears on invoices or in the payee's bank details. If you only have the IBAN, our <a href="{identify_url}">IBAN bank lookup</a> extracts the bank code and, in countries with an available official directory, shows the institution and its BIC.</li>
-<li><strong>Look it up in the EPC register.</strong> The <a href="{sepa_url}">SEPA Instant checker</a> searches the official list of participants, updated daily. If the exact BIC is not listed, we also check the head office BIC (ending in XXX).</li>
+<li><strong>Look it up in the EPC register.</strong> The <a href="{sepa_url}">SEPA Instant checker</a> searches the official list of participants, checked weekly. If the exact BIC is not listed, we also check the head office BIC (ending in XXX).</li>
 <li><strong>Check the date.</strong> Some institutions are listed with a future joining date: until that day they do not accept instant payments.</li>
 </ol>
 <h2>If the bank is not listed</h2>
