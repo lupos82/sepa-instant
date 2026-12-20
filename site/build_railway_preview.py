@@ -18,6 +18,15 @@ SOURCE = "https://sepa.cryptopocket.io/tools/data/v2/status.json"
 
 def fetch_status():
     meta = json.loads((ROOT / "data/v2/meta.json").read_text())
+    bundled = ROOT / "data/v2/status.json"
+    # Release branches contain the status from the exact successful sync run.
+    # Never substitute a network response for a malformed bundled status.
+    if bundled.exists() or bundled.is_symlink():
+        if bundled.is_symlink() or not bundled.is_file() or bundled.stat().st_size > 2_000_000:
+            raise ValueError("Invalid bundled source status")
+        verified_status(meta, json.loads(bundled.read_bytes()), datetime.now(timezone.utc))
+        print("Using verified bundled source status", flush=True)
+        return
     for attempt in range(10):
         try:
             request = Request(SOURCE, headers={"Cache-Control": "no-cache"})
