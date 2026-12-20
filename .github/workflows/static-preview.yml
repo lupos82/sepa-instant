@@ -5,6 +5,7 @@ on:
       - 'Dockerfile'
       - '.dockerignore'
       - 'site/build_railway_preview.py'
+      - 'site/verify_railway_image.py'
       - 'site/build_site.py'
       - 'site/verify_static_preview.py'
       - 'tests/test_static_preview.py'
@@ -69,6 +70,7 @@ jobs:
           trap 'docker rm "$container" >/dev/null' EXIT
           mkdir _railway_export
           docker cp "$container:/app/dist/." _railway_export/
-          docker export "$container" | python -c 'import sys,tarfile; t=tarfile.open(fileobj=sys.stdin.buffer,mode="r|*"); assert all(m.isdir() or m.name.removeprefix("./").startswith("app/dist/") or (m.isfile() and m.name.removeprefix("./") in (".dockerenv","etc/hostname","etc/hosts","etc/resolv.conf")) for m in t), "Unexpected file in static image"'
+          docker image save -o /tmp/sepa-static-image.tar sepa-static-preview:ci
+          python site/verify_railway_image.py /tmp/sepa-static-image.tar
           python site/verify_static_preview.py _railway_export --manifest /tmp/railway-manifest.json
           test -f _railway_export/_headers
