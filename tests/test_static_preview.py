@@ -5,7 +5,7 @@ import sys
 import unittest
 import tempfile
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"site"))
-from verify_static_preview import verify
+from verify_static_preview import verify, PREVIEW_HEADERS, MAX_FILE_BYTES
 
 NOW=datetime(2026,12,20,12,tzinfo=timezone.utc)
 
@@ -30,6 +30,18 @@ class PreviewTests(unittest.TestCase):
             self.assertEqual(r["localized_pages"],2)
             self.assertEqual(r["files"],10)
             self.assertEqual(len({e["path"] for e in r["entries"]}),10)
+
+    def test_railway_headers_and_file_limit(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d);fixture(root)
+            (root/"_headers").write_bytes(PREVIEW_HEADERS)
+            self.assertEqual(verify(root,NOW,min_pages=2)["files"],11)
+            (root/"_headers").write_text("/*\n  X-Robots-Tag: index\n")
+            with self.assertRaises(ValueError):verify(root,NOW,min_pages=2)
+            (root/"_headers").write_bytes(PREVIEW_HEADERS)
+            with (root/"tools/oversize.dat").open("wb") as f:
+                f.truncate(MAX_FILE_BYTES+1)
+            with self.assertRaises(ValueError):verify(root,NOW,min_pages=2)
 
     def test_fail_closed(self):
         for change in ("noindex","canonical","symlink","stale","blocked","version"):

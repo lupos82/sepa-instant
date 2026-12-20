@@ -1,0 +1,13 @@
+**
+!Dockerfile
+!requirements.txt
+!site/
+!site/**
+!web/
+!web/engine/
+!web/engine/**
+!data/
+!data/v2/
+!data/v2/**
+**/__pycache__/
+**/*.pyc
