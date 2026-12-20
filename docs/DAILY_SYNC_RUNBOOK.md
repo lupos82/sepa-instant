@@ -1,32 +1,33 @@
-# Runbook de la sincronización semanal
+# Runbook de la comprobación diaria de fuentes
 
-## Qué ocurre cada semana
+## Qué ocurre cada día
 
-GitHub Actions (`.github/workflows/main.yml`) se ejecuta los lunes a las 05:17 UTC (GitHub puede retrasarlo) y también con cada push a `main` y manualmente ("Run workflow").
+GitHub Actions (`.github/workflows/main.yml`) se ejecuta cada día a las 05:17 UTC (GitHub puede retrasarlo) y también con cada push a `main` y manualmente ("Run workflow").
 
 1. **test**: dependencias fijadas, `pip-audit`, pruebas Python y JavaScript.
 2. **sync**: `python -m sepa_tools sync`
    - cada fuente: petición condicional → si no cambió, nada; si cambió, parseo → control de calidad → instantánea;
    - fusión → publicación atómica de `data/v2` → ficheros de compatibilidad → matriz de cobertura;
-   - commit **solo si cambian los datos**;
+   - `selftest`: valida los controles y canarios **antes** de hacer commit o publicar; si falla, no se publica el candidato;
+   - commit **solo si hay cambios en los archivos versionados**;
    - construcción de la web y subida a Pages;
-   - `check-run` y `selftest`: si algo falla, el paso queda en rojo y GitHub envía un correo.
-3. **deploy**: publica la web aunque haya avisos (con los últimos datos buenos).
+   - `check-run`: informa errores reales de fuentes, incluso si se conservaron los últimos datos buenos.
+3. **deploy**: publica la vista de GitHub Pages solo si pasó la validación y se construyó correctamente; mantiene el último estado válido de cada fuente con fallos. No publica en DonDominio.
 
-Frecuencia real de las fuentes: EPC semanal; Banco de España, OeNB, BCE diaria; Bundesbank trimestral; GLEIF BIC-LEI mensual. El sistema **comprueba** semanalmente; no afirma que todo cambie a diario.
+Frecuencia real de las fuentes: EPC semanal; Banco de España, OeNB, BCE diaria; Bundesbank trimestral; GLEIF BIC-LEI mensual. El sistema **comprueba** diariamente mediante peticiones condicionales; eso no implica que todos los datos cambien. Esta frecuencia es coherente con el umbral de frescura de 36 horas de la verificación web. GitHub puede retrasar o perder una ejecución: en ese caso se mantiene el control estricto y no se autoriza publicación corporativa.
 
 ## Cómo comprobar que funciona
 
-- Pestaña **Actions**: una ejecución semanal en verde.
-- `https://<dominio>/tools/data/v2/status.json`: `checked` corresponde a la última sincronización semanal y cada fuente tiene `status` `unchanged` o `updated`.
-- En la web, el pie muestra "Datos actualizados el …"; los datos de más de 3 días generan el aviso `DATA_STALE` en los resultados. Este umbral informativo se mantiene para no ocultar la antigüedad real, aunque la nueva cadencia semanal pueda generar este aviso entre sincronizaciones.
+- Pestaña **Actions**: una ejecución diaria en verde.
+- `https://<dominio>/tools/data/v2/status.json`: `checked` corresponde a la última comprobación diaria de fuentes y cada fuente tiene `status` `unchanged` o `updated`.
+- En la web, el pie muestra "Datos actualizados el …"; los datos de más de 3 días generan el aviso `DATA_STALE` en los resultados. Este umbral informativo se mantiene para no ocultar la antigüedad real, y no se amplía para ocultar datos atrasados.
 - `docs/SEPA_41_COUNTRIES_COVERAGE.md` en el repositorio refleja la última versión publicada.
 
 ## Errores y qué hacer
 
 | Síntoma (en el log o `state/last_run.json`) | Causa probable | Acción |
 |---|---|---|
-| `FetchError: HTTP 5xx`, timeout | Fuente caída | Nada: se conservan los datos; se reintenta manualmente si es necesario, o en la siguiente sincronización semanal. Si dura más de una semana, revisar la URL en el registro. |
+| `FetchError: HTTP 5xx`, timeout | Fuente caída | Nada: se conservan los datos; se reintenta manualmente si es necesario, o en la siguiente comprobación diaria de fuentes. Si dura más de una semana, revisar la URL en el registro. |
 | `HTTP 401/403` | La fuente exige registro o bloquea | No eludir. Buscar URL pública alternativa o marcar la fuente como `RESTRICTED`. |
 | `cabecera ... inesperada`, `línea con longitud inesperada` | Cambió el formato | Actualizar el conector y añadir un fixture con el nuevo formato a `tests/make_source_fixtures.py`. |
 | `bloqueado por control de calidad: desaparecerían N de M` | Fichero incompleto o cambio masivo real | Descargar el fichero a mano y comparar. Si el cambio es real, subir `max_drop_ratio` de esa fuente en el registro para una ejecución y volver a bajarlo. |
