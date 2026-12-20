@@ -1,6 +1,19 @@
 [
  {
   "data_version": "8ecff463ced42728",
+  "date": "2026-12-20",
+  "errors": [
+   "oenb_sepa_directory: FetchError: no se pudo descargar https://www.oenb.at/docroot/downloads_observ/sepa-zv-vz_gesamt.csv: <urlopen error timed out>"
+  ],
+  "sources": {
+   "oenb_sepa_directory": {
+    "error": "FetchError: no se pudo descargar https://www.oenb.at/docroot/downloads_observ/sepa-zv-vz_gesamt.csv: <urlopen error timed out>",
+    "status": "error"
+   }
+  }
+ },
+ {
+  "data_version": "8ecff463ced42728",
   "date": "2026-12-18",
   "errors": [],
   "sources": {
