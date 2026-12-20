@@ -2,6 +2,10 @@ name: SEPA portable static preview (no deployment)
 on:
   pull_request:
     paths:
+      - 'Dockerfile'
+      - '.dockerignore'
+      - 'site/build_railway_preview.py'
+      - 'site/verify_railway_image.py'
       - 'site/build_site.py'
       - 'site/verify_static_preview.py'
       - 'tests/test_static_preview.py'
@@ -49,3 +53,24 @@ jobs:
           if-no-files-found: error
           retention-days: 7
           compression-level: 0
+  railway-image:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build exact Railway candidate without deploying
+        run: docker build --tag sepa-static-preview:ci .
+      - name: Verify that only static files remain and no server can start
+        run: |
+          test "$(docker image inspect sepa-static-preview:ci --format '{{json .Config.Cmd}}')" = null
+          test "$(docker image inspect sepa-static-preview:ci --format '{{json .Config.Entrypoint}}')" = null
+          container="$(docker create sepa-static-preview:ci /not-executed)"
+          trap 'docker rm "$container" >/dev/null' EXIT
+          mkdir _railway_export
+          docker cp "$container:/app/dist/." _railway_export/
+          docker image save -o /tmp/sepa-static-image.tar sepa-static-preview:ci
+          python site/verify_railway_image.py /tmp/sepa-static-image.tar
+          python site/verify_static_preview.py _railway_export --manifest /tmp/railway-manifest.json
+          test -f _railway_export/_headers

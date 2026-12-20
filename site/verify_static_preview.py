@@ -9,6 +9,8 @@ import re
 
 MAX_FILES = 100_000
 MAX_BYTES = 1_000_000_000
+MAX_FILE_BYTES = 25 * 1024 * 1024
+PREVIEW_HEADERS = b"/*\n  X-Robots-Tag: noindex, follow\n"
 NOINDEX = re.compile(rb'<meta\s+name="robots"\s+content="noindex(?:,follow)?">', re.I)
 CANONICAL = re.compile(rb'<link\s+rel="canonical"\s+href="([^"]+)">')
 BASE = b"https://cryptopocket.io/tools/"
@@ -41,14 +43,16 @@ def verify(root, now, min_pages=30_000):
         if p.is_dir():
             continue
         rel = p.relative_to(root).as_posix()
-        if not p.is_file() or not (rel.startswith("tools/") or rel=="404.html") or any(x.startswith(".") for x in rel.split("/")):
+        if not p.is_file() or not (rel.startswith("tools/") or rel in {"404.html", "_headers"}) or any(x.startswith(".") for x in rel.split("/")):
             raise ValueError("Unexpected export path")
         size = p.stat().st_size
         count += 1
         total += size
-        if count>MAX_FILES or total>MAX_BYTES:
+        if count>MAX_FILES or total>MAX_BYTES or size>MAX_FILE_BYTES:
             raise ValueError("Export exceeds tested package bounds")
         body = p.read_bytes()
+        if rel == "_headers" and body != PREVIEW_HEADERS:
+            raise ValueError("Unexpected preview security headers")
         if p.suffix.lower()==".html":
             if not NOINDEX.search(body):
                 raise ValueError("Indexable preview page: "+rel)
