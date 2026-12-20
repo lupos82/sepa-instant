@@ -2,7 +2,7 @@ name: SEPA Tools — comprobar fuentes, probar y publicar
 
 on:
   schedule:
-    - cron: "17 5 * * 1"        # comprobación semanal (lunes UTC); GitHub puede retrasarla
+    - cron: "17 5 * * *"        # comprobación diaria UTC; GitHub puede retrasarla
   workflow_dispatch: {}
   push:
     branches: [main]
@@ -69,6 +69,11 @@ jobs:
       - name: Comprobar fuentes y actualizar datos
         run: python -m sepa_tools sync
 
+      # Do not commit or publish a candidate that fails structural canaries.
+      # Source availability errors are separate: the sync preserves last good snapshots.
+      - name: Validar integridad antes de commit o publicación
+        run: python -m sepa_tools selftest
+
       - name: Guardar cambios (solo si los datos han cambiado)
         run: |
           git config user.name "epc-sync-bot"
@@ -97,17 +102,12 @@ jobs:
       - id: built
         run: echo "built=true" >> "$GITHUB_OUTPUT"
 
-      - name: Avisar si alguna fuente falló o un control no se cumple
+      - name: Avisar si alguna fuente falló (sin ocultar un error real)
         if: always()
-        run: |
-          # Se ejecutan los dos controles aunque el primero falle, para ver todos los avisos de una vez.
-          rc=0
-          python -m sepa_tools check-run || rc=1
-          python -m sepa_tools selftest || rc=1
-          exit $rc
+        run: python -m sepa_tools check-run
 
   deploy:
-    # Se publica aunque el paso de avisos falle: los avisos generan un correo, no bloquean la web.
+    # Solo se publica si la integridad y construcción pasaron; un fallo de disponibilidad de fuente conserva sus últimos datos buenos.
     needs: sync
     if: ${{ !cancelled() && needs.sync.outputs.built == 'true' }}
     runs-on: ubuntu-24.04   # fijado: ubuntu-latest migra a Ubuntu 26 desde oct-2026
