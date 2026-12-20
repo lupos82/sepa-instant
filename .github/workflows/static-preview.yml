@@ -1,0 +1,51 @@
+name: SEPA portable static preview (no deployment)
+on:
+  pull_request:
+    paths:
+      - 'site/build_site.py'
+      - 'site/verify_static_preview.py'
+      - 'tests/test_static_preview.py'
+      - '.github/workflows/static-preview.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate export checks offline
+        run: python tests/test_static_preview.py
+      - name: Fetch current published source status (read-only)
+        run: |
+          curl --fail --location --silent --show-error --retry 3 --max-time 45 -H 'Cache-Control: no-cache' https://sepa.cryptopocket.io/tools/data/v2/status.json -o data/v2/status.json
+      - name: Build candidate with production canonical and noindex
+        env:
+          PUBLIC_BASE: https://cryptopocket.io
+          NOINDEX: '1'
+          OUT_DIR: ${{ github.workspace }}/_preview
+        run: |
+          python -m pip install -r requirements.txt
+          python site/build_site.py
+          cp _preview/tools/404.html _preview/404.html
+      - name: Verify entire portable tree and freeze release artifact
+        run: |
+          python site/verify_static_preview.py _preview --manifest static-preview-manifest.json
+          tar -C _preview -czf static-preview.tar.gz .
+          sha256sum static-preview.tar.gz > static-preview.tar.gz.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sepa-portable-noindex-preview-${{ github.run_id }}
+          path: |
+            static-preview.tar.gz
+            static-preview.tar.gz.sha256
+            static-preview-manifest.json
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
