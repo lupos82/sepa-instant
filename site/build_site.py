@@ -454,7 +454,7 @@ def build_hub():
     links = f'<p><a href="{p_hub("es")}">Español</a> · <a href="{p_hub("en")}">English</a></p>'
     with open(os.path.join(OUT, "tools", "index.html"), "w", encoding="utf-8") as f:
         f.write(f"""<!doctype html><html lang="en"><head>{head}<title>Cryptopocket Tools</title>
-<link rel="canonical" href="{PUBLIC_BASE}{p_hub('en')}"><link rel="alternate" hreflang="es" href="{PUBLIC_BASE}{p_hub('es')}"><link rel="alternate" hreflang="en" href="{PUBLIC_BASE}{p_hub('en')}">
+{ROBOTS}<link rel="canonical" href="{PUBLIC_BASE}{p_hub('en')}"><link rel="alternate" hreflang="es" href="{PUBLIC_BASE}{p_hub('es')}"><link rel="alternate" hreflang="en" href="{PUBLIC_BASE}{p_hub('en')}">
 <script src="{PREFIX}/assets/root.js"></script></head>
 <body>{links}</body></html>""")
     with open(os.path.join(OUT, "tools", "404.html"), "w", encoding="utf-8") as f:
