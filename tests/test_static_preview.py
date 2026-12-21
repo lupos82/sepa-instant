@@ -4,8 +4,10 @@ import json
 import sys
 import unittest
 import tempfile
+from unittest.mock import patch
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"site"))
 from verify_static_preview import verify, PREVIEW_HEADERS, MAX_FILE_BYTES
+import build_railway_preview as railway_build
 
 NOW=datetime(2026,12,20,12,tzinfo=timezone.utc)
 
@@ -22,6 +24,22 @@ def fixture(root):
     (data/"status.json").write_text(json.dumps({"data_version":version,"checked":"2026-12-20T11:00:00Z","sources":{"epc":{"status":"unchanged","error":""}}}))
 
 class PreviewTests(unittest.TestCase):
+    def test_bundled_status_is_authoritative(self):
+        for corrupt in (False, True):
+            with self.subTest(corrupt=corrupt), tempfile.TemporaryDirectory() as d:
+                root=Path(d)
+                data=root/"data/v2";data.mkdir(parents=True)
+                version="a"*16
+                (data/"meta.json").write_text(json.dumps({"data_version":version}))
+                status={"data_version":version,"checked":datetime.now(timezone.utc).isoformat(),
+                        "sources":{"epc":{"status":"error" if corrupt else "unchanged"}}}
+                (data/"status.json").write_text(json.dumps(status))
+                with patch.object(railway_build,"ROOT",root), patch.object(railway_build,"urlopen") as network:
+                    if corrupt:
+                        with self.assertRaises(ValueError): railway_build.fetch_status()
+                    else: railway_build.fetch_status()
+                    network.assert_not_called()
+
     def test_complete_preview(self):
         with tempfile.TemporaryDirectory() as d:
             root=Path(d);fixture(root)
