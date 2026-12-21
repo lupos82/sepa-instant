@@ -1,6 +1,6 @@
 # Cobertura SEPA — 41 países
 
-Generado automáticamente a partir de los datos procesados (2026-12-20). No se estima nada: cada cifra sale de `data/v2`.
+Generado automáticamente a partir de los datos procesados (2026-12-21). No se estima nada: cada cifra sale de `data/v2`.
 
 - Países con validación estructural de IBAN: **42** (41 países SEPA + Gibraltar).
 - Países con directorio bancario publicado: **28**.
