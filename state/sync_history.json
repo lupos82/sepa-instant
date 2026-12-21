@@ -1,5 +1,20 @@
 [
  {
+  "data_version": "5e156542f623a0a2",
+  "date": "2026-12-21",
+  "errors": [],
+  "sources": {
+   "epc_sdd_core": {
+    "diff": {
+     "added": 1,
+     "modified": 6,
+     "removed": 2
+    },
+    "status": "updated"
+   }
+  }
+ },
+ {
   "data_version": "8ecff463ced42728",
   "date": "2026-12-20",
   "errors": [

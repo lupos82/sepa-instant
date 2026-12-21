@@ -70,13 +70,13 @@
   "version": ""
  },
  "epc_sdd_core": {
-  "content_effective_date": "2026-11-13",
-  "effective_date": "2026-11-13",
+  "content_effective_date": "2026-12-11",
+  "effective_date": "2026-12-11",
   "etag": "",
-  "last_change": "2026-12-01",
-  "last_modified": "Fri, 13 Nov 2026 22:30:54 GMT",
-  "records": 2730,
-  "sha256": "0eddce3d379e3f9a6d69222cb5c5047bb4b691c9a8460059b0568b55f1b9e267",
+  "last_change": "2026-12-21",
+  "last_modified": "Fri, 11 Dec 2026 13:47:30 GMT",
+  "records": 2729,
+  "sha256": "7148622bd73bece3f7681d75835c5f3501579fcaf7815d395c76e92bcb1af651",
   "version": ""
  },
  "gleif_bic_lei": {
@@ -96,12 +96,12 @@
  },
  "oenb_sepa_directory": {
   "content_effective_date": "2026-12-04",
-  "effective_date": "2026-12-18",
+  "effective_date": "2026-12-21",
   "etag": "",
   "last_change": "2026-11-12",
   "last_modified": "",
   "records": 875,
-  "sha256": "62f1d474ed626aa1fc6b27b3df7787d8db3e495fa0eab67e0296be70050ac995",
+  "sha256": "3baabce79bf8dbdd761080a9abeba3f30d0d8dbef6c4ed26ebfaa9a800793b78",
   "version": ""
  },
  "schwifty_at": {
