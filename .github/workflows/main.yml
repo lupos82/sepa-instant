@@ -2,7 +2,7 @@ name: SEPA Tools — comprobar fuentes, probar y publicar
 
 on:
   schedule:
-    - cron: "17 5 * * *"        # comprobación diaria UTC; GitHub puede retrasarla
+    - cron: "17 5 * * 1"        # comprobación semanal, lunes UTC; GitHub puede retrasarla
   workflow_dispatch: {}
   push:
     branches: [main]
@@ -44,12 +44,10 @@ jobs:
       - name: Probar publicación incremental aislada
         run: bash tests/test_railway_release.sh
       - name: Navegador para las pruebas de interfaz
-        if: github.event_name != 'schedule'
         run: |
           npm install --no-save playwright@1.48.2
           npx playwright install --with-deps chromium || { echo "::error title=Navegador::no se pudo instalar Chromium para las pruebas"; exit 1; }
       - name: Pruebas de interfaz en navegador
-        if: github.event_name != 'schedule'
         run: |
           SEPA_TOOLS_ROOT=$PWD/tests/.tmp/root OUT_DIR=$PWD/tests/.tmp/site python site/build_site.py
           node tests/e2e/site.e2e.js tests/.tmp/site tests/.tmp/shots
