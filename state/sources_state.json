@@ -31,12 +31,12 @@
  },
  "ecb_mfi": {
   "content_effective_date": "2026-12-22",
-  "effective_date": "2026-12-23",
+  "effective_date": "2026-12-24",
   "etag": "",
   "last_change": "2026-12-23",
-  "last_modified": "Wed, 23 Dec 2026 16:12:02 GMT",
+  "last_modified": "Thu, 24 Dec 2026 16:32:16 GMT",
   "records": 4632,
-  "sha256": "cb6270b7d840062d2f97288a3f0711ac27ff5a50fb889f21648912f6fe4c46b8",
+  "sha256": "9e6d009c4d39ca4fa22680d72f6f39427d65e7ae7714a473961abbf6721c7361",
   "version": ""
  },
  "epc_sct": {
@@ -80,19 +80,19 @@
   "version": ""
  },
  "gleif_bic_lei": {
-  "content_effective_date": "2026-11-27",
-  "effective_date": "2026-11-27",
+  "content_effective_date": "2026-12-25",
+  "effective_date": "2026-12-25",
   "etag": "",
-  "last_change": "2026-12-01",
+  "last_change": "2026-12-25",
   "last_modified": "",
-  "records": 29590,
-  "sha256": "3ce683122fa0aa8acbaa182025217b7857da8b58338967c9de4c4c137e5edd84",
+  "records": 29613,
+  "sha256": "d42246176de411904e5580cac30b0eb947c9a3e8bdd10d30ff6831660dbc5b02",
   "version": ""
  },
  "gleif_lei_records": {
-  "effective_date": "2026-12-01",
-  "last_change": "2026-12-01",
-  "records": 3361
+  "effective_date": "2026-12-25",
+  "last_change": "2026-12-25",
+  "records": 3375
  },
  "oenb_sepa_directory": {
   "content_effective_date": "2026-12-04",
