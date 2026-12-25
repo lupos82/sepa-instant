@@ -1,12 +1,12 @@
 # Cobertura SEPA — 41 países
 
-Generado automáticamente a partir de los datos procesados (2026-12-24). No se estima nada: cada cifra sale de `data/v2`.
+Generado automáticamente a partir de los datos procesados (2026-12-25). No se estima nada: cada cifra sale de `data/v2`.
 
 - Países con validación estructural de IBAN: **42** (41 países SEPA + Gibraltar).
 - Países con directorio bancario publicado: **28**.
 - Países con directorio oficial importable pero sin publicar por licencia no verificada: **0**.
-- Códigos bancarios publicados: **18575** · BIC confirmado: **13712** · BIC candidato: **4274** · sin BIC: **589**.
-- Ambiguos: **65** · Conflictos entre fuentes: **8** · BIC en registros EPC: **3523**.
+- Códigos bancarios publicados: **18578** · BIC confirmado: **13712** · BIC candidato: **4278** · sin BIC: **588**.
+- Ambiguos: **66** · Conflictos entre fuentes: **8** · BIC en registros EPC: **3523**.
 
 | País | IBAN | Código bancario (posiciones BBAN) | Control nacional | Directorio | Fuente | Códigos | BIC confirmados | BIC candidatos | Fecha efectiva | Licencia | Cobertura | BIC en EPC |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -25,27 +25,27 @@ Generado automáticamente a partir de los datos procesados (2026-12-24). No se e
 | España (ES) | 24 | 1–4 (oficina 5–8) | es_ccc | Publicado | bde_mfi_es | 186 | 0 | 110 | 2026-12-14 | ATTRIBUTION_REQUIRED | Parcial: solo entidades de crédito y banco central | 117 |
 | Estonia (EE) | 20 | 1–2 (oficina 3–4) | ee_731 | Sin fuente abierta verificada | — | — | — | — | — | — | — | 11 |
 | Finlandia (FI) | 18 | 1–3 | fi_luhn | Publicado | schwifty_fi | 643 | 643 | 0 | schwifty 2026.10.1 | UNKNOWN | Cobertura no cuantificable | 14 |
-| Francia (FR) | 27 | 1–5 (oficina 6–10) | fr_rib | Publicado | ecb_mfi | 377 | 0 | 244 | 2026-12-23 | ATTRIBUTION_REQUIRED | Parcial: solo entidades de crédito y banco central | 248 |
+| Francia (FR) | 27 | 1–5 (oficina 6–10) | fr_rib | Publicado | ecb_mfi | 377 | 0 | 244 | 2026-12-24 | ATTRIBUTION_REQUIRED | Parcial: solo entidades de crédito y banco central | 248 |
 | Gibraltar (GI) | 23 | 1–4 | — | Publicado | epc+gleif | 15 | 0 | 15 | — | ATTRIBUTION_REQUIRED | Cobertura no cuantificable | 4 |
-| Grecia (GR) | 27 | 1–3 (oficina 4–7) | — | Publicado | ecb_mfi | 36 | 0 | 14 | 2026-12-23 | ATTRIBUTION_REQUIRED | Parcial: solo entidades de crédito y banco central | 24 |
+| Grecia (GR) | 27 | 1–3 (oficina 4–7) | — | Publicado | ecb_mfi | 36 | 0 | 14 | 2026-12-24 | ATTRIBUTION_REQUIRED | Parcial: solo entidades de crédito y banco central | 24 |
 | Hungría (HU) | 28 | 1–3 (oficina 4–7) | — | Publicado | schwifty_hu | 179 | 179 | 0 | schwifty 2026.10.1 | UNKNOWN | Cobertura no cuantificable | 20 |
-| Irlanda (IE) | 22 | 1–4 (oficina 5–10) | — | Publicado | epc+gleif | 421 | 0 | 421 | — | ATTRIBUTION_REQUIRED | Cobertura no cuantificable | 178 |
+| Irlanda (IE) | 22 | 1–4 (oficina 5–10) | — | Publicado | epc+gleif | 418 | 0 | 418 | — | ATTRIBUTION_REQUIRED | Cobertura no cuantificable | 178 |
 | Islandia (IS) | 26 | 1–2 (oficina 3–4) | — | Sin fuente abierta verificada | — | — | — | — | — | — | — | 6 |
 | Italia (IT) | 27 | 2–6 (oficina 7–11) | it_cin | Sin fuente abierta verificada | — | — | — | — | — | — | — | 363 |
-| Letonia (LV) | 21 | 1–4 | — | Publicado | epc+gleif | 35 | 0 | 35 | — | ATTRIBUTION_REQUIRED | Cobertura no cuantificable | 19 |
+| Letonia (LV) | 21 | 1–4 | — | Publicado | epc+gleif | 37 | 0 | 37 | — | ATTRIBUTION_REQUIRED | Cobertura no cuantificable | 19 |
 | Liechtenstein (LI) | 21 | 1–5 | — | Publicado | schwifty_li | 20 | 19 | 0 | schwifty 2026.10.1 | UNKNOWN | Cobertura no cuantificable | 11 |
 | Lituania (LT) | 20 | 1–5 | — | Publicado | schwifty_lt | 287 | 287 | 0 | schwifty 2026.10.1 | UNKNOWN | Cobertura no cuantificable | 82 |
-| Luxemburgo (LU) | 20 | 1–3 | — | Publicado | ecb_mfi | 120 | 0 | 80 | 2026-12-23 | ATTRIBUTION_REQUIRED | Parcial: solo entidades de crédito y banco central | 63 |
+| Luxemburgo (LU) | 20 | 1–3 | — | Publicado | ecb_mfi | 120 | 0 | 81 | 2026-12-24 | ATTRIBUTION_REQUIRED | Parcial: solo entidades de crédito y banco central | 63 |
 | Macedonia del Norte (MK) | 19 | 1–3 | iso7064_97_10 | Sin fuente abierta verificada | — | — | — | — | — | — | — | 14 |
-| Malta (MT) | 31 | 1–4 (oficina 5–9) | — | Publicado | epc+gleif | 87 | 0 | 87 | — | ATTRIBUTION_REQUIRED | Cobertura no cuantificable | 42 |
+| Malta (MT) | 31 | 1–4 (oficina 5–9) | — | Publicado | epc+gleif | 89 | 0 | 89 | — | ATTRIBUTION_REQUIRED | Cobertura no cuantificable | 42 |
 | Moldavia (MD) | 24 | 1–2 | — | Sin fuente abierta verificada | — | — | — | — | — | — | — | 9 |
 | Montenegro (ME) | 22 | 1–3 | iso7064_97_10 | Sin fuente abierta verificada | — | — | — | — | — | — | — | 12 |
-| Mónaco (MC) | 27 | 1–5 (oficina 6–10) | fr_rib | Publicado | ecb_mfi | 377 | 0 | 260 | 2026-12-23 | ATTRIBUTION_REQUIRED | Parcial: solo entidades de crédito y banco central | 14 |
+| Mónaco (MC) | 27 | 1–5 (oficina 6–10) | fr_rib | Publicado | ecb_mfi | 377 | 0 | 260 | 2026-12-24 | ATTRIBUTION_REQUIRED | Parcial: solo entidades de crédito y banco central | 14 |
 | Noruega (NO) | 15 | 1–4 | no_mod11 | Publicado | schwifty_no | 2297 | 2297 | 0 | schwifty 2026.10.1 | UNKNOWN | Cobertura no cuantificable | 82 |
 | Países Bajos (NL) | 18 | 1–4 | — | Publicado | epc+gleif | 365 | 0 | 365 | — | ATTRIBUTION_REQUIRED | Cobertura no cuantificable | 44 |
 | Polonia (PL) | 28 | 1–8 | pl_weighted | Publicado | schwifty_pl | 3145 | 2988 | 0 | schwifty 2026.10.1 | UNKNOWN | Cobertura no cuantificable | 25 |
 | Portugal (PT) | 25 | 1–4 (oficina 5–8) | iso7064_97_10 | Sin fuente abierta verificada | — | — | — | — | — | — | — | 34 |
-| Reino Unido (GB) | 22 | 1–4 (oficina 5–10) | — | Publicado | epc+gleif | 2457 | 0 | 2457 | — | ATTRIBUTION_REQUIRED | Cobertura no cuantificable | 100 |
+| Reino Unido (GB) | 22 | 1–4 (oficina 5–10) | — | Publicado | epc+gleif | 2459 | 0 | 2459 | — | ATTRIBUTION_REQUIRED | Cobertura no cuantificable | 100 |
 | República Checa (CZ) | 24 | 1–4 (oficina 5–10) | — | Publicado | cnb_bank_codes | 48 | 36 | 0 | 2026-12-01 | ATTRIBUTION_REQUIRED | Completa respecto al directorio oficial | 18 |
 | Rumanía (RO) | 24 | 1–4 | — | Publicado | epc+gleif | 77 | 0 | 77 | — | ATTRIBUTION_REQUIRED | Cobertura no cuantificable | 17 |
 | San Marino (SM) | 27 | 2–6 (oficina 7–11) | it_cin | Sin fuente abierta verificada | — | — | — | — | — | — | — | 7 |

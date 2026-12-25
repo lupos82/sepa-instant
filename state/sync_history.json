@@ -1,5 +1,23 @@
 [
  {
+  "data_version": "af6122fa754dbb9b",
+  "date": "2026-12-25",
+  "errors": [],
+  "sources": {
+   "gleif_bic_lei": {
+    "diff": {
+     "added": 85,
+     "modified": 0,
+     "removed": 62
+    },
+    "status": "updated"
+   },
+   "gleif_lei_records": {
+    "status": "updated"
+   }
+  }
+ },
+ {
   "data_version": "5e156542f623a0a2",
   "date": "2026-12-23",
   "errors": [],
