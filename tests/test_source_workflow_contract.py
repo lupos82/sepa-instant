@@ -8,7 +8,21 @@ def config():
 
 def test_daily_cadence_matches_36_hour_readiness_gate():
     schedule = config()["on"]["schedule"]
-    assert schedule == [{"cron": "17 5 * * *"}]
+    assert schedule == [{"cron": "17 5 * * 1"}, {"cron": "17 5 * * 0,2-6"}]
+
+
+def test_railway_release_only_on_weekly_schedule_or_explicit_run():
+    jobs = config()["jobs"]
+    gate = "(github.event_name != 'schedule' || github.event.schedule == '17 5 * * 1')"
+    release = jobs["railway-release"]["if"]
+    assert gate in release and "needs.sync.result == 'success'" in release
+    sync_steps = jobs["sync"]["steps"]
+    release_source = next(step for step in sync_steps if step.get("id") == "release_source")
+    status_artifact = next(step for step in sync_steps if step.get("uses") == "actions/upload-artifact@v4")
+    for step in (release_source, status_artifact):
+        assert gate in step["if"] and "vars.SEPA_RAILWAY_RELEASE_ENABLED == 'true'" in step["if"]
+    browser = [step for step in jobs["test"]["steps"] if step.get("name") in ("Navegador para las pruebas de interfaz", "Pruebas de interfaz en navegador")]
+    assert len(browser) == 2 and all(step["if"] == gate for step in browser)
 
 def test_integrity_precedes_commit_and_preview():
     steps = config()["jobs"]["sync"]["steps"]
