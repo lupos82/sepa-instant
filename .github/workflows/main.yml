@@ -2,7 +2,8 @@ name: SEPA Tools — comprobar fuentes, probar y publicar
 
 on:
   schedule:
-    - cron: "17 5 * * *"        # comprobación diaria UTC; GitHub puede retrasarla
+    - cron: "17 5 * * 1"        # lunes: comprobación y release Railway, UTC
+    - cron: "17 5 * * 0,2-6"    # resto de días: comprobación de frescura, sin release Railway
   workflow_dispatch: {}
   push:
     branches: [main]
@@ -44,12 +45,12 @@ jobs:
       - name: Probar publicación incremental aislada
         run: bash tests/test_railway_release.sh
       - name: Navegador para las pruebas de interfaz
-        if: github.event_name != 'schedule'
+        if: (github.event_name != 'schedule' || github.event.schedule == '17 5 * * 1')
         run: |
           npm install --no-save playwright@1.48.2
           npx playwright install --with-deps chromium || { echo "::error title=Navegador::no se pudo instalar Chromium para las pruebas"; exit 1; }
       - name: Pruebas de interfaz en navegador
-        if: github.event_name != 'schedule'
+        if: (github.event_name != 'schedule' || github.event.schedule == '17 5 * * 1')
         run: |
           SEPA_TOOLS_ROOT=$PWD/tests/.tmp/root OUT_DIR=$PWD/tests/.tmp/site python site/build_site.py
           node tests/e2e/site.e2e.js tests/.tmp/site tests/.tmp/shots
@@ -111,10 +112,10 @@ jobs:
 
       # Only a completely healthy sync may provide a Railway release input.
       - id: release_source
-        if: vars.SEPA_RAILWAY_RELEASE_ENABLED == 'true'
+        if: vars.SEPA_RAILWAY_RELEASE_ENABLED == 'true' && (github.event_name != 'schedule' || github.event.schedule == '17 5 * * 1')
         run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
-        if: vars.SEPA_RAILWAY_RELEASE_ENABLED == 'true'
+        if: vars.SEPA_RAILWAY_RELEASE_ENABLED == 'true' && (github.event_name != 'schedule' || github.event.schedule == '17 5 * * 1')
         with:
           name: railway-source-status-${{ github.run_id }}
           path: data/v2/status.json
@@ -136,7 +137,7 @@ jobs:
   railway-release:
     # Disabled until the isolated static pilot has been checked and switched to railway-release.
     needs: [sync, deploy]
-    if: ${{ vars.SEPA_RAILWAY_RELEASE_ENABLED == 'true' && needs.sync.result == 'success' && needs.deploy.result == 'success' && needs.sync.outputs.release_sha != '' }}
+    if: ${{ vars.SEPA_RAILWAY_RELEASE_ENABLED == 'true' && needs.sync.result == 'success' && needs.deploy.result == 'success' && needs.sync.outputs.release_sha != '' && (github.event_name != 'schedule' || github.event.schedule == '17 5 * * 1') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions:
