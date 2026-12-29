@@ -285,8 +285,15 @@ def nav_items(lang):
             ("bic", p_bic(lang), t["nav_bic"]), ("sepa", p_sepa(lang), t["nav_sepa"]), ("guides", p_guides(lang), t["nav_guides"])]
 
 
-def page(lang, path, title, desc, body, alts, crumbs=None, schema=None, nav=None, tool=False):
+def page(lang, path, title, desc, body, alts, crumbs=None, schema=None, nav=None, tool=False, detail=False):
+    # detail=True: one of the ~35,000 bank or bank-code pages. They must contain
+    # nothing that changes site-wide (last sync date, current year): otherwise a
+    # change in a single source alters every file and forces hosts that upload by
+    # content hash to transfer the whole site again.
     t = SC.T[lang]
+    foot_date = "" if detail else f"{E(t['updated'])} {E(fmt_date(UPDATED, lang))}. "
+    foot_link = t['sources_dates_link'] if detail else t['sources_link']
+    foot_year = "" if detail else f"{date.today().year} "
     other = "en" if lang == "es" else "es"
     alt_links = "".join(f'<link rel="alternate" hreflang="{l}" href="{PUBLIC_BASE}{p}">' for l, p in alts.items())
     alt_links += f'<link rel="alternate" hreflang="x-default" href="{PUBLIC_BASE}{alts.get("en", path)}">'
@@ -340,9 +347,9 @@ def page(lang, path, title, desc, body, alts, crumbs=None, schema=None, nav=None
 <aside class="cta"><div><h2>{E(t['cta_h'])}</h2><p>{E(t['cta_p'])}</p></div><a class="btn-cta" href="{E(CONTACT_URL)}">{E(t['cta_btn'])} →</a></aside>
 </main>
 <footer class="foot"><div class="wrap">
-<p>{E(t['updated'])} {E(fmt_date(UPDATED, lang))}. {E(t['source_line'])} <a href="{p_sources(lang)}">{E(t['sources_link'])}</a>.</p>
+<p>{foot_date}{E(t['source_line'])} <a href="{p_sources(lang)}">{E(foot_link)}</a>.</p>
 <p>{E(t['disclaimer'])}</p>
-<p>© {date.today().year} <a href="https://cryptopocket.io/">Cryptopocket</a> · {" · ".join(f'<a href="{u}">{E(lbl)}</a>' for _, u, lbl in nav_items(lang))}</p>
+<p>© {foot_year}<a href="https://cryptopocket.io/">Cryptopocket</a> · {" · ".join(f'<a href="{u}">{E(lbl)}</a>' for _, u, lbl in nav_items(lang))}</p>
 </div></footer>
 {cfg}
 {EXTRA_BODY_END}
@@ -613,7 +620,7 @@ def build_code_pages():
                             **({"address": {"@type": "PostalAddress", "addressLocality": e["c"], "addressCountry": SPECS[pre]["iso"]}} if e.get("c") else {}),
                             "identifier": [{"@type": "PropertyValue", "propertyID": ct, "value": code}] + ([{"@type": "PropertyValue", "propertyID": "BIC", "value": bics[0]}] if bics and e.get("bs") == "CONFIRMED" else [])}]
                 page(lang, p_code_item(lang, pre, code), ttl, ds, body, {l: p_code_item(l, pre, code) for l in LANGS},
-                     crumbs=[(t["nav_code"], p_code(lang)), (name, p_code_country(lang, pre)), (code, p_code_item(lang, pre, code))], schema=sch, nav="code", tool=True)
+                     crumbs=[(t["nav_code"], p_code(lang)), (name, p_code_country(lang, pre)), (code, p_code_item(lang, pre, code))], schema=sch, nav="code", tool=True, detail=True)
 
 
 def regulation(cc, lang):
@@ -811,7 +818,7 @@ def build_banks():
                  crumbs=[(t["nav_sepa"], p_sepa(lang)), (cn, p_country(lang, cc) if cc in INST_BYCC else p_sepa(lang)), (nm, p_bank(lang, bic))],
                  schema=[fs, {"@context": "https://schema.org", "@type": "BankOrCreditUnion", "name": nm,
                               "address": {"@type": "PostalAddress", "addressLocality": p["c"], "addressCountry": cc},
-                              "identifier": {"@type": "PropertyValue", "propertyID": "BIC", "value": bic}}], nav="sepa", tool=True)
+                              "identifier": {"@type": "PropertyValue", "propertyID": "BIC", "value": bic}}], nav="sepa", tool=True, detail=True)
 
 
 def build_guides():

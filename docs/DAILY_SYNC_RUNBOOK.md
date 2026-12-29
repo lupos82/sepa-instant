@@ -20,7 +20,7 @@ Frecuencia real de las fuentes: EPC semanal; Banco de España, OeNB, BCE diaria;
 
 - Pestaña **Actions**: una ejecución diaria en verde.
 - `https://<dominio>/tools/data/v2/status.json`: `checked` corresponde a la última comprobación diaria de fuentes y cada fuente tiene `status` `unchanged` o `updated`.
-- En la web, el pie muestra "Datos actualizados el …"; los datos de más de 3 días generan el aviso `DATA_STALE` en los resultados. Este umbral informativo se mantiene para no ocultar la antigüedad real, y no se amplía para ocultar datos atrasados.
+- En la web, el pie de las páginas generales muestra "Datos actualizados el …". Las fichas de banco y de código (unas 35.300) no llevan esa fecha global ni el año: enlazan a "Fuentes y licencias", donde consta la fecha de cada fuente. Así, un cambio en una sola fuente no reescribe todo el sitio (el 28/12/2026 obligó a Railway a volver a subir 35.524 ficheros y el despliegue falló); los datos de más de 3 días generan el aviso `DATA_STALE` en los resultados. Este umbral informativo se mantiene para no ocultar la antigüedad real, y no se amplía para ocultar datos atrasados.
 - `docs/SEPA_41_COUNTRIES_COVERAGE.md` en el repositorio refleja la última versión publicada.
 
 ## Errores y qué hacer
