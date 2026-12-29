@@ -3,6 +3,7 @@
 Static hosts upload by content hash. A site-wide date in the footer of the
 ~35,000 detail pages turned small data updates into complete re-uploads.
 """
+import html
 import json
 import os
 from pathlib import Path
@@ -45,3 +46,14 @@ def test_source_date_change_leaves_detail_pages_identical(tmp_path):
     assert before["en/index.html"] != after["en/index.html"]
     # The year would otherwise rewrite every page each 1 January.
     assert not [p for p in detail if re.search(rb"\xc2\xa9 20\d\d", after[p])]
+
+
+def test_bank_code_titles_start_with_the_bank_name(tmp_path):
+    data_root = tmp_path / "root"
+    build(str(data_root))
+    pages = generate(data_root, tmp_path / "out")
+    catalog = json.loads((data_root / "data/v2/banks/ES.json").read_text(encoding="utf-8"))["codes"]
+    code, bank = next((c, b["n"]) for c, b in catalog.items())
+    page = next(p for n, p in pages.items() if n.startswith("es/codigo-banco/") and n.endswith(f"/{code}/index.html"))
+    title = html.unescape(re.search(r"<title>([^<]+)", page.decode()).group(1))
+    assert title.startswith(bank + ": ") and code in title

@@ -10,7 +10,7 @@
 
   var ENGINE_VERSION = '2.0.0';
   var SCHEMES = ['SCT', 'SCT_INST', 'SDD_CORE', 'SDD_B2B'];
-  var STALE_DAYS = 3;
+  var STALE_DAYS = 8;  // la publicación es semanal
   var MAX_INPUT = 64;
 
   /* ------------------------------------------------------------------ utilidades */
