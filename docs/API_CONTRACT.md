@@ -60,7 +60,7 @@ const engine = SepaEngine.create({ baseUrl: 'https://cryptopocket.io/tools/data/
 | `sct_participation_status`, `sct_inst_participation_status`, `sdd_core_participation_status`, `sdd_b2b_participation_status` | `REGISTERED` / `FUTURE` / `LEFT` / `NOT_REGISTERED` / `UNKNOWN` | Registro del EPC para el BIC (`UNKNOWN` si no hay BIC o no hay datos de ese esquema) |
 | `sepa_bic`, `sepa_match` (`EXACT` / `HEAD_OFFICE` / `NONE`), `sepa_participant_name`, `sepa_dates{ESQUEMA:{readiness, leaving}}`, `epc_register_date` | | Detalle EPC |
 | `warnings[]`, `errors[]` | códigos | Ver abajo |
-| `data_freshness{data_version, checked, stale}` | | `stale = true` si la última comprobación tiene más de 3 días |
+| `data_freshness{data_version, checked, stale}` | | `stale = true` si la última comprobación tiene más de 8 días |
 
 ### `bank_identification_status`
 
@@ -96,7 +96,7 @@ const engine = SepaEngine.create({ baseUrl: 'https://cryptopocket.io/tools/data/
 | `FUTURE_PARTICIPATION` | La adhesión tiene fecha futura. |
 | `SEPA_MATCH_HEAD_OFFICE` | Participación encontrada para la oficina principal (BIC8 + XXX). |
 | `TEST_BIC` | BIC de pruebas (8.º carácter "0"). |
-| `DATA_STALE` | Los datos tienen más de 3 días sin comprobar. |
+| `DATA_STALE` | Los datos tienen más de 8 días sin comprobar. |
 
 ## Versionado
 
