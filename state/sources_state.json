@@ -30,13 +30,13 @@
   "version": ""
  },
  "ecb_mfi": {
-  "content_effective_date": "2026-12-28",
-  "effective_date": "2026-12-28",
+  "content_effective_date": "2026-12-29",
+  "effective_date": "2026-12-29",
   "etag": "",
-  "last_change": "2026-12-28",
-  "last_modified": "Mon, 28 Dec 2026 16:11:40 GMT",
+  "last_change": "2026-12-29",
+  "last_modified": "Tue, 29 Dec 2026 16:32:17 GMT",
   "records": 4632,
-  "sha256": "ab3fdf01133197166085fecbc66791845026c606414f9b1fa485f642b776428a",
+  "sha256": "de403b98cd1f1ff24cd75f5b1fe8579fcb4ca24e9a83a0cde08624ca9b3542d3",
   "version": ""
  },
  "epc_sct": {
