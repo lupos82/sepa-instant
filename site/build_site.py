@@ -222,7 +222,7 @@ JS = {
                  "BIC_CANDIDATE_NOT_CONFIRMED": "El BIC se ha obtenido por el LEI de la entidad (fichero GLEIF/SWIFT): es un candidato, no una relación confirmada por la fuente oficial.",
                  "ECB_RIAD_CONVENTION": "No hay un directorio público de códigos bancarios para este país: la entidad se identifica porque su código en la lista oficial de entidades del BCE contiene el código bancario del IBAN. Solo incluye entidades de crédito.", "BIC_PREFIX_CONVENTION": "En este país el código bancario coincide con las 4 primeras letras del BIC; la entidad se deduce de los BIC registrados.",
                  "CODE_DELETION_SCHEDULED": "El banco ha comunicado la baja de este código; se indica el código sucesor si existe.",
-                 "DATA_STALE": "Los datos llevan más de 3 días sin comprobarse.", "DIRECTORY_PARTIAL": "El directorio de este país no incluye todas las entidades (por ejemplo, entidades de pago).",
+                 "DATA_STALE": "Los datos llevan más de 8 días sin comprobarse.", "DIRECTORY_PARTIAL": "El directorio de este país no incluye todas las entidades (por ejemplo, entidades de pago).",
                  "IBAN_VALID_NOT_ACCOUNT_EXISTENCE": "Un IBAN válido no confirma que la cuenta exista ni quién es su titular.",
                  "NATIONAL_CHECK_NOT_AVAILABLE": "Para este país no se aplica un control nacional adicional.", "SOURCE_CONFLICT": "Las fuentes no coinciden en el BIC de este código; se muestra el de la fuente prioritaria.",
                  "FUTURE_PARTICIPATION": "La adhesión a SEPA Instant tiene fecha futura.", "SEPA_MATCH_HEAD_OFFICE": "La participación SEPA se ha encontrado por el BIC de la oficina principal.",
@@ -260,7 +260,7 @@ JS = {
                  "BIC_CANDIDATE_NOT_CONFIRMED": "The BIC was obtained via the institution's LEI (GLEIF/SWIFT file): it is a candidate, not a link confirmed by the official source.",
                  "ECB_RIAD_CONVENTION": "There is no public bank code directory for this country: the institution is identified because its identifier in the ECB official list of institutions contains the IBAN bank code. Credit institutions only.", "BIC_PREFIX_CONVENTION": "In this country the bank code equals the first 4 letters of the BIC; the institution is derived from registered BICs.",
                  "CODE_DELETION_SCHEDULED": "The bank has announced this code will be deleted; the successor code is shown where available.",
-                 "DATA_STALE": "The data has not been checked for more than 3 days.", "DIRECTORY_PARTIAL": "This country's directory does not include every institution (for example payment institutions).",
+                 "DATA_STALE": "The data has not been checked for more than 8 days.", "DIRECTORY_PARTIAL": "This country's directory does not include every institution (for example payment institutions).",
                  "IBAN_VALID_NOT_ACCOUNT_EXISTENCE": "A valid IBAN does not confirm that the account exists or who holds it.",
                  "NATIONAL_CHECK_NOT_AVAILABLE": "No additional national check applies to this country.", "SOURCE_CONFLICT": "Sources disagree on this code's BIC; the priority source is shown.",
                  "FUTURE_PARTICIPATION": "SEPA Instant participation has a future date.", "SEPA_MATCH_HEAD_OFFICE": "SEPA participation was found via the head office BIC.",
@@ -588,7 +588,8 @@ def build_code_pages():
                     if hit:
                         break
                 inst = inst_status(hit) if hit else "UNKNOWN"
-                ttl = (f"{ct} {code}: {bank}" if es else f"{ct} {code}: {bank}") + " | Cryptopocket"
+                # El nombre del banco va primero: es lo que se busca y lo que se ve en Google.
+                ttl = f"{bank}: {ct} {code} | Cryptopocket"
                 ds = (f"El código bancario {code} de {name} corresponde a {bank}" + (f" ({e['c']})" if e.get("c") else "") + (f", BIC {bics[0]}" if bics else "") + ". Datos del directorio oficial." if es else
                       f"{name} bank code {code} belongs to {bank}" + (f" ({e['c']})" if e.get("c") else "") + (f", BIC {bics[0]}" if bics else "") + ". Data from the official directory.")
                 spec = SPECS[pre]

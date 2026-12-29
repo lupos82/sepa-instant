@@ -1,6 +1,21 @@
 [
  {
   "data_version": "af6122fa754dbb9b",
+  "date": "2026-12-29",
+  "errors": [],
+  "sources": {
+   "ecb_mfi": {
+    "diff": {
+     "added": 0,
+     "modified": 1,
+     "removed": 0
+    },
+    "status": "updated"
+   }
+  }
+ },
+ {
+  "data_version": "af6122fa754dbb9b",
   "date": "2026-12-28",
   "errors": [],
   "sources": {
