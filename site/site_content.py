@@ -140,6 +140,7 @@ T = {
         "nav_identify": "Banco por IBAN", "nav_code": "Código bancario",
         "source_line": "Fuentes: Banco de España, Deutsche Bundesbank, OeNB, ČNB, BCE, EPC y GLEIF/SWIFT (ver detalle de fuentes y licencias).",
         "sources_link": "Fuentes y licencias",
+        "sources_dates_link": "Fechas de actualización, fuentes y licencias",
     },
     "en": {
         "locale": "en-GB",
@@ -174,6 +175,7 @@ T = {
         "nav_identify": "Bank by IBAN", "nav_code": "Bank code",
         "source_line": "Sources: Banco de España, Deutsche Bundesbank, OeNB, ČNB, ECB, EPC and GLEIF/SWIFT (see sources and licences).",
         "sources_link": "Sources and licences",
+        "sources_dates_link": "Update dates, sources and licences",
     },
 }
 
