@@ -96,12 +96,12 @@
  },
  "oenb_sepa_directory": {
   "content_effective_date": "2026-12-04",
-  "effective_date": "2026-12-29",
+  "effective_date": "2026-12-30",
   "etag": "",
   "last_change": "2026-11-12",
   "last_modified": "",
   "records": 875,
-  "sha256": "4f9f041a9aff07487e432c61120b7cc9ad93b0b6d07b3c074032b4324de65748",
+  "sha256": "2315d22646488f27d1323caea4a88281346ca727b53ea7e8a8209ebee5e94302",
   "version": ""
  },
  "schwifty_at": {
