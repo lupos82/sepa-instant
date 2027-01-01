@@ -1,5 +1,20 @@
 [
  {
+  "data_version": "397611d2cc39ccad",
+  "date": "2027-01-01",
+  "errors": [],
+  "sources": {
+   "ecb_mfi": {
+    "diff": {
+     "added": 0,
+     "modified": 0,
+     "removed": 2
+    },
+    "status": "updated"
+   }
+  }
+ },
+ {
   "data_version": "8da20ab37906fc83",
   "date": "2026-12-31",
   "errors": [],
